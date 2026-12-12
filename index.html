@@ -88,8 +88,70 @@ dialog button:disabled { opacity: .42; cursor: default; }
 #opticsPanel[hidden],#lookOptics[hidden],.usingOptics #markers,.usingOptics footer button,.usingOptics #hint{display:none}
 #opticsPanel button{background:#30251b;color:#fff2da;min-height:42px}
 #opticsPanel [aria-pressed=true]{background:#675039}#lookOptics{z-index:2}
+
+/* 金色点与动作标签沿用房间暖木色。静态显示，避免呼吸光打扰观展。 */
+main{overflow:hidden;height:100dvh;isolation:isolate}
+header,footer{z-index:7;pointer-events:none;gap:8px}
+footer button,header button{pointer-events:auto}
+header b,header #hint,footer button,#status{
+  font-size:14px;font-weight:500;line-height:20px;border-radius:9px;background:#251a12eb;
+  border:1px solid #ecce9557;color:#fff0d3;box-shadow:0 2px 9px #180d0770;padding:9px 14px
+}
+#hint{display:flex;align-items:center;gap:10px}
+#hint small{color:#e4cdb0;font-size:13px;border-left:1px solid #eddaaa50;padding-left:10px}
+footer button:hover{background:#51341e;border-color:#ebbf74}
+#markers{z-index:3;overflow:hidden}
+.guideSymbol,.pin48{display:block;width:16px;height:16px;box-sizing:border-box;
+ background:#42240ef0;border:1.5px solid #fff1bc;border-radius:50%;
+ box-shadow:0 0 0 1px #37210ceb,0 2px 6px #130700ad,0 0 12px 3px #ffc96c64}
+.guideSymbol:after,.pin48:after{display:block;content:"";position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%) rotate(45deg);width:6px;height:6px;background:#ffdb83;border-radius:1px}
+.guideSymbol{position:relative;flex:none}
+.pin48{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.pin48.near48{background:#683804;border-color:#fff9d9}
+.pin48.focus48{width:20px;height:20px;background:#693900;box-shadow:0 0 0 2px #512903,0 0 0 5px #ffd57455,0 0 16px #ffc053}
+.line48{position:absolute;transform-origin:0 50%;height:1.5px;background:#ffe1a4;box-shadow:0 1px 2px #341605b3;pointer-events:none}
+#markers .action48,#opticsPanel button,#projectionPanel button{
+ min-height:44px;padding:9px 15px;line-height:22px;background:#342013f7;border:1.5px solid #f6c675;color:#ffe8ba;
+ font-size:15px;font-weight:600;border-radius:10px;box-shadow:0 3px 12px #1e0c038a,0 0 0 1px #3c1d0ec9;
+ white-space:nowrap;letter-spacing:.02em;pointer-events:auto
+}
+#markers .action48{position:absolute;transform:none;z-index:2}
+#markers .action48.focus48,#opticsPanel #coverButton,#projectionPanel .next48,
+#markers .action48:hover,#projectionPanel button:not([disabled]):hover,#opticsPanel button:hover{
+ background:#ffda8e;color:#35200b;border-color:#fff1bb;box-shadow:0 0 0 2px #4b2a12,0 4px 15px #20120888}
+#markers .action48.focus48:before,#opticsPanel #coverButton:before{
+ content:"E";font:600 13px/21px -apple-system,BlinkMacSystemFont,sans-serif;
+ color:#fff0c7;display:inline-block;text-align:center;vertical-align:1px;border-radius:5px;
+ width:22px;height:22px;background:#44270c;margin-right:9px}
+#markers .action48:focus-visible,#opticsPanel button:focus-visible,#projectionPanel button:focus-visible,footer button:focus-visible{outline:3px solid white;outline-offset:3px}
+#markers .action48:active{filter:brightness(.89)}
+#projectionPanel{transform:none;gap:6px;padding:7px;pointer-events:auto;border-radius:13px;background:#24160eef;border:1px solid #e0af69}
+#projectionPanel button{padding-inline:10px;font-size:14px;box-shadow:none}
+#projectionPanel button[aria-pressed=true]{background:#235247;color:#e0fff0;border-color:#8ad8b8}
+#projectionPanel button[aria-pressed=true]::before{content:"✓ ";font-size:12px}
+#projectionPanel button:disabled{opacity:.72}
+#opticsPanel{bottom:77px}
+@media(max-width:860px){#hint small{display:none}header b{display:none}header,footer{left:10px;right:10px}header{top:10px}footer{bottom:10px}}
+@media(max-width:650px),(max-height:500px){
+ #markers .action48,#opticsPanel button,#projectionPanel button{font-size:13px;padding:7px 9px;letter-spacing:0}
+ footer button,#status,header #hint{font-size:12px;padding:7px 9px}
+ #status{max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #projectionPanel button{padding-inline:6px}#projectionPanel{gap:4px;padding:5px}
+ #markers .action48.focus48:before{margin-right:5px;width:19px;height:20px;font-size:12px}
+}
+@media(max-width:390px){footer{gap:4px}#status{max-width:40vw}#projectionPanel button{font-size:12px;padding-inline:4px}}
+
+
+#tip48{position:absolute;bottom:78px;left:50%;transform:translateX(-50%);z-index:8;
+ width:max-content;max-width:92vw;text-align:center;background:#2b1a0ff5;color:#ffedc8;font-size:15px;line-height:1.5;
+ box-shadow:0 3px 16px #180c0699;border:1px solid #d4ac69;border-radius:9px;padding:9px 15px}
+#projectionPanel:before{content:"三维复印机 · 铜马投影";font-size:13px;color:#fae8c5;text-align:center;line-height:22px;display:block;grid-column:1/-1}
+#projectionPanel{display:grid;grid-template-columns:repeat(4,auto);row-gap:5px}
+
+
 </style>
-<main><canvas id="world" tabindex="0" aria-label="工作室第一人称漫游"></canvas><header><b>达芬奇的屋子 · 西窗下的工坊</b><span id="hint">WASD 行走，方向键或拖动转头，点击展项或按 E 查看 · 1–3 分区 · R 恢复</span></header><footer><button id="doorButton">开关南门</button><button id="tour">试走原路线</button><button id="reset">回到入口</button><button id="knightButton" hidden>启动机械骑士</button><button id="lionButton" hidden>启动机械狮</button><span id="status" role="status">门外</span></footer><aside id="opticsPanel" aria-label="暗箱操作" hidden><button id="coverButton" aria-pressed="false">拨开进光盖</button><button id="riseButton">起身</button></aside><div id="markers" aria-label="可查看的展项"></div>
+<main><canvas id="world" tabindex="0" aria-label="工作室第一人称漫游"></canvas><header><b>达芬奇的屋子 · 西窗下的工坊</b><span id="hint"><i class="guideSymbol" aria-hidden="true"></i>走近金色标记，点击按钮或按 E <small>WASD 行走 · 拖动转头</small></span></header><footer><button id="doorButton">开关南门</button><button id="tour">自动导览</button><button id="reset">回到入口</button><button id="knightButton" hidden>启动机械骑士</button><button id="lionButton" hidden>启动机械狮</button><span id="status" role="status">门外</span></footer><aside id="opticsPanel" aria-label="暗箱操作" hidden><button id="coverButton" aria-pressed="false">拨开进光盖</button><button id="riseButton">起身</button></aside><div id="markers" aria-label="可查看的展项"></div>
 <section id="projectionPanel" aria-label="铜马投影控制" hidden>
   <button data-band="0" aria-pressed="false">1 马首</button>
   <button data-band="1" aria-pressed="false">2 躯干</button>
@@ -100,17 +162,17 @@ dialog button:disabled { opacity: .42; cursor: default; }
   <div id="readerTop"><h1 id="readerTitle"></h1><button id="closeReader">关闭</button></div>
   <div id="readerBody"></div>
 </dialog><button id="lookOptics" class="marker" hidden>俯身看暗箱</button></main>
-<style>#load46{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:100;background:radial-gradient(ellipse at 45% 0%,#522d1a,#1a100b 80%);color:#f9dfbb;font:17px 'Songti SC',serif;letter-spacing:.08em}#load46 h1{font-size:32px;font-weight:500}#load46 p{font-size:14px}#load46 button{position:static;background:#deb881;color:#2c1709;padding:.62rem;border:0}</style><div id="load46" role="status"><h1>达芬奇的屋子</h1><p>正在载入工坊与展品…</p><button hidden>重新载入</button></div>
+<style>#load47{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:100;background:radial-gradient(ellipse at 45% 0%,#522d1a,#1a100b 80%);color:#f9dfbb;font:17px 'Songti SC',serif;letter-spacing:.08em}#load47 h1{font-size:32px;font-weight:500}#load47 p{font-size:14px}#load47 button{position:static;background:#deb881;color:#2c1709;padding:.62rem;border:0}</style><div id="load47" role="status"><h1>达芬奇的屋子</h1><p>正在载入工坊与展品…</p><button hidden>重新载入</button></div>
 <script>
 function showLoadError(e){
  console.error(e);
- const loading=document.querySelector('#load46');if(!loading)return;
+ const loading=document.querySelector('#load47');if(!loading)return;
  loading.querySelector('p').textContent='未能打开工坊，请检查网络并使用支持 WebGL 和流解压的新版浏览器。';
  const retry=loading.querySelector('button');retry.hidden=false;retry.onclick=()=>location.reload();
 }
 window.addEventListener('error',ev=>{if(!window.studioReady)showLoadError(ev.error||ev.message)});
 (async()=>{
- const rows=[["room-6c0acc6721bb.bin", 33368928], ["lion-cd4b194f78af.bin", 8525472], ["knight-5480f16d5f98.bin", 5925696]];
+ const rows=[["room-f34ba78f6f7e.bin", 33368928], ["lion-be37fa91580e.bin", 8525472], ["knight-dbdadd3b7d93.bin", 5925696]];
  window.roomMeshes=await Promise.all(rows.map(async ([path,n])=>{
     const res=await fetch(path);
     if(!res.ok)throw Error(path);
@@ -122,6 +184,6 @@ window.addEventListener('error',ev=>{if(!window.studioReady)showLoadError(ev.err
     if(data.length!==n)throw Error('incomplete mesh');
     return data;
  }));
- const script=document.createElement('script');script.src='studio-9652cfcec6bb.js';script.onerror=showLoadError;document.body.append(script);
+ const script=document.createElement('script');script.src='studio-fee8e2adda52.js';script.onerror=showLoadError;document.body.append(script);
 })().catch(showLoadError);
 </script></html>

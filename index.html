@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="west-fd0ce5b259d3.svg"><title>达芬奇的屋子 · 西窗下的工坊</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#262620;color:#efe9dc;font:16px -apple-system,BlinkMacSystemFont,sans-serif}main{height:100vh;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none}header,footer{position:absolute;left:15px;right:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{top:15px;justify-content:space-between}footer{bottom:15px}b,span,button{background:#272824eb;border:1px solid #726c60;border-radius:5px;padding:8px 12px}button{color:inherit;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid white}#hint{font-size:14px}#status{margin-left:auto}[hidden] { display: none !important; }
+#markers { position: absolute; inset: 0; pointer-events: none; }
+.marker {
+    position: absolute; transform: translate(-50%, -100%);
+    background: #291f17f2; border: 1px solid #dbb880;
+    color: #fff4db; box-shadow: 0 2px 10px #19130e65;
+    white-space: nowrap; pointer-events: auto; padding: 5px 9px;
+    font-size: 13px;
+}
+.marker:focus-visible, .marker:hover { background: #684524; }
+dialog {
+    position: absolute; width: min(920px, calc(100% - 30px)); max-height: calc(100% - 30px);
+    padding: 0; border: 1px solid #836747; border-radius: 14px; overflow: auto;
+    background: #f2e7d1; color: #382a1e; box-shadow: 0 15px 80px #1d130ead;
+    font-family: 'Songti SC', 'Noto Serif SC', Georgia, serif;
+}
+dialog::backdrop { background: #1c140dbb; }
+#readerTop {
+    position: sticky; top: 0; z-index: 3; display: flex;
+    align-items: center; justify-content: space-between; gap: 12px;
+    background: #312319; color: #fff1d9; padding: 15px 23px;
+}
+#readerTop h1 { margin: 0; font-size: clamp(20px,3vw,27px); font-weight: 600; }
+dialog button {
+    background: transparent; border: 1px solid #ab8b62; color: inherit;
+    font: 14px -apple-system,BlinkMacSystemFont,sans-serif; border-radius: 5px;
+    padding: 7px 11px; cursor: pointer;
+}
+dialog button[aria-pressed=true] { background: #503622; color: #fff6e2; }
+dialog button:focus-visible, dialog a:focus-visible { outline: 2px solid #b46124; outline-offset: 3px; }
+dialog button:disabled { opacity: .42; cursor: default; }
+#readerBody { padding: 19px 23px 23px; }
+.controls, .bookNav { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin: 0 0 13px; }
+.intro, #detail { margin: 11px 0; font: 16px/1.7 -apple-system,BlinkMacSystemFont,sans-serif; }
+.note, .source { color: #604c38; font-size: 13px; line-height: 1.5; margin: 7px 0; }
+.source a { color: #52331b; text-underline-offset: 3px; }
+.visual { margin: 0 auto; position: relative; width: fit-content; max-width: 100%; }
+.visual img { display: block; width: auto; max-width: 100%; max-height: min(48vh,550px); height: auto; margin: 0 auto; }
+.visual > .dot {
+    position: absolute; transform: translate(-50%,-50%); padding: 0;
+    width: 28px; height: 28px; border-radius: 100%;
+    background: #271b14e9; color: #fff7e5; border: 1px solid #edc789;
+}
+.dot[aria-pressed=true] { background: #e8b15b; color: #2c1a0b; }
+.portraitGrid { display: grid; grid-template-columns: minmax(150px,.85fr) minmax(200px,1.15fr); align-items: start; gap: 24px; }
+.portraitGrid .visual img { max-height: min(54vh,580px); }
+.spread {
+    border: 1px solid #987352; border-radius: 12px;
+    display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+    box-shadow: 0 5px 16px #3f2b1540; min-height: 270px;
+    background: linear-gradient(90deg,#faedcf 0%,#fbefd5 46%,#d4b88e 50%,#faf0d9 54%,#f8e9c9);
+}
+.spread > section { padding: 22px 23px; }
+.spread h2 { font-size: clamp(21px,3vw,33px); margin: 6px 0 16px; font-weight: 600; }
+.spread p { font-size: 17px; line-height: 1.85; }
+.spread img { max-width: 100%; max-height: 300px; height: auto; display: block; margin: 6px auto 0; }
+.bookNav { justify-content: space-between; margin: 15px 0 0; }
+.diagram { margin-top: 14px; padding: 13px; background: #ead8b6; border-radius: 8px; }
+.diagram svg { display: block; max-width: 100%; width: 450px; margin: 8px auto; }
+.ray { stroke-dasharray: 320; stroke-dashoffset: 320; animation: ink-path 1.65s ease-out forwards; }
+@keyframes ink-path { to { stroke-dashoffset: 0; } }
+@media(max-width:640px) {
+    #readerBody { padding: 14px; }
+    .portraitGrid, .spread { grid-template-columns: 1fr; }
+    .spread { background: #faedcf; }
+    .spread > section { padding: 13px; }
+    .marker { font-size: 11px; }
+}
+@media(prefers-reduced-motion:reduce) { .ray { animation-duration: .01s; } }
+.bookNav span { background: transparent; color: #5c432c; border-color: #aa8a65; }
+.folioGrid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 18px; }
+.folioCrop { position: relative; overflow: hidden; width: 100%; outline: 1px solid #b2976e; }
+.folioCrop img { width:var(--region-width); left:var(--region-x); top:var(--region-y); display:block; position:absolute; max-width:none; height:auto; }
+.folioRegion { position:absolute; background:transparent; border:1px dashed #684526; box-sizing:border-box; pointer-events:none; }
+.folioGrid .diagram { margin-top: 0; }
+@media(max-width:640px) { .folioGrid { grid-template-columns: 1fr; } }
+
+#knightButton[hidden],#lionButton[hidden]{display:none}
+#projectionPanel{position:absolute;transform:translate(-50%,9px);display:flex;gap:4px;
+ background:#201d15ec;border:1px solid #ac9e75;border-radius:8px;padding:5px;z-index:4;
+ max-width:calc(100vw - 16px);white-space:nowrap}
+#projectionPanel button{font-size:13px;min-height:37px;padding:4px 8px;background:#3c3526}
+#projectionPanel button[aria-pressed=true]{background:#1b5546;border-color:#86d8ba;color:#dcfff2}
+#projectionPanel button:disabled{opacity:.63;cursor:default}
+#projectionPanel button:focus-visible{outline:2px solid #d5fff1}
+#opticsPanel{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px;white-space:nowrap}
+#opticsPanel[hidden],#lookOptics[hidden],.usingOptics #markers,.usingOptics footer button,.usingOptics #hint{display:none}
+#opticsPanel button{background:#30251b;color:#fff2da;min-height:42px}
+#opticsPanel [aria-pressed=true]{background:#675039}#lookOptics{z-index:2}
+</style>
+<main><canvas id="world" tabindex="0" aria-label="工作室第一人称漫游"></canvas><header><b>达芬奇的屋子 · 西窗下的工坊</b><span id="hint">WASD 行走，方向键或拖动转头，点击展项或按 E 查看 · 1–3 分区 · R 恢复</span></header><footer><button id="doorButton">开关南门</button><button id="tour">试走原路线</button><button id="reset">回到入口</button><button id="knightButton" hidden>启动机械骑士</button><button id="lionButton" hidden>启动机械狮</button><span id="status" role="status">门外</span></footer><aside id="opticsPanel" aria-label="暗箱操作" hidden><button id="coverButton" aria-pressed="false">拨开进光盖</button><button id="riseButton">起身</button></aside><div id="markers" aria-label="可查看的展项"></div>
+<section id="projectionPanel" aria-label="铜马投影控制" hidden>
+  <button data-band="0" aria-pressed="false">1 马首</button>
+  <button data-band="1" aria-pressed="false">2 躯干</button>
+  <button data-band="2" aria-pressed="false">3 后躯</button>
+  <button id="clearProjection">恢复</button>
+</section>
+<dialog id="reader" aria-labelledby="readerTitle">
+  <div id="readerTop"><h1 id="readerTitle"></h1><button id="closeReader">关闭</button></div>
+  <div id="readerBody"></div>
+</dialog><button id="lookOptics" class="marker" hidden>俯身看暗箱</button></main>
+<style>#load46{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:100;background:radial-gradient(ellipse at 45% 0%,#522d1a,#1a100b 80%);color:#f9dfbb;font:17px 'Songti SC',serif;letter-spacing:.08em}#load46 h1{font-size:32px;font-weight:500}#load46 p{font-size:14px}#load46 button{position:static;background:#deb881;color:#2c1709;padding:.62rem;border:0}</style><div id="load46" role="status"><h1>达芬奇的屋子</h1><p>正在载入工坊与展品…</p><button hidden>重新载入</button></div>
+<script>
+function showLoadError(e){
+ console.error(e);
+ const loading=document.querySelector('#load46');if(!loading)return;
+ loading.querySelector('p').textContent='未能打开工坊，请检查网络并使用支持 WebGL 和流解压的新版浏览器。';
+ const retry=loading.querySelector('button');retry.hidden=false;retry.onclick=()=>location.reload();
+}
+window.addEventListener('error',ev=>{if(!window.studioReady)showLoadError(ev.error||ev.message)});
+(async()=>{
+ const rows=[["room-6c0acc6721bb.bin", 33368928], ["lion-cd4b194f78af.bin", 8525472], ["knight-5480f16d5f98.bin", 5925696]];
+ window.roomMeshes=await Promise.all(rows.map(async ([path,n])=>{
+    const res=await fetch(path);
+    if(!res.ok)throw Error(path);
+    let data=new Uint8Array(await res.arrayBuffer());
+    if(data[0]===31 && data[1]===139){
+      const raw=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+      data=new Uint8Array(await new Response(raw).arrayBuffer());
+    }
+    if(data.length!==n)throw Error('incomplete mesh');
+    return data;
+ }));
+ const script=document.createElement('script');script.src='studio-9652cfcec6bb.js';script.onerror=showLoadError;document.body.append(script);
+})().catch(showLoadError);
+</script></html>
